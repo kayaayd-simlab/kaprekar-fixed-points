@@ -28,6 +28,21 @@ In both cases every fixed point is given by an explicit family, linear in `b`, t
 
 A concrete illustration: base 10 has exactly two eight-digit fixed points, `63317664` and `97508421`. The first is the smallest member of the infinite `b ≡ 10 (mod 15)` family; the second belongs to no family at all — a genuine small-base exception.
 
+## Update: the ten-digit case (n = 10)
+
+The paper leaves the full `n = 10` classification open. On 30 December 2026, GitHub user [@elsianAI](https://github.com/elsianAI) posted a [proposed solution](https://github.com/Okidoki9903/unsolved-science/issues/2100#issuecomment-8227980855) in unsolved-science issue #2100. The proposed statement is that a base `b` admits a ten-digit Kaprekar fixed point **iff**
+
+```
+3 | b   or   b ≡ 10 (mod 15)          or   b ≡ 13 (mod 21)
+        or   b ≡ 18,19,24 (mod 31)    or   b ≡ 26 (mod 33)
+        or   b ≡ 6 (mod 35)           or   b ≡ 26 (mod 45)
+        or   b ≡ 28,31 (mod 51)       or   b ∈ {2, 4, 8, 16}.
+```
+
+This result is elsianAI's, not part of the paper or of the code in this repository. It is computer-assisted and has not been peer reviewed. A separate AI-assisted check agreed with it: a brute-force scan matched the statement for every base `2 ≤ b ≤ 75`, and a re-implementation of the 1614-cell census gave the same residue classes. That check used a floating-point LP solver for feasibility and bounds, so it is a cross-check, not a proof.
+
+The general-`n` law behind the `t = 1` divisor (`2, 3, 3` for `n = 6, 8, 10`) remains open.
+
 ## How the proof works
 
 1. The Kaprekar map depends only on the differences between digits at symmetric positions. Resolving the borrow chain gives an exact *successor formula* (elementary; no computer needed).
@@ -81,6 +96,10 @@ As one cross-check worth highlighting: the `n=6` run reproduces the cell census 
 This work was done in an extended collaboration with Anthropic's Claude models, and I'd rather state that plainly than bury it. The six-digit classification was originally worked out with Claude Opus; the eight-digit generalization, the exact-closure arguments, the independent audits, and the write-up were developed with Claude (Fable 5).
 
 I directed the research, set the verification standards, and take full responsibility for the contents. What makes me comfortable publishing this openly is exactly what's in this repository: every mathematical claim is verified in exact arithmetic, cross-validated against an independent brute-force scan, and audited by re-deriving results through a different computational route. The code is here precisely so that the proof stands on its own, regardless of how it was written. Check it.
+
+## Credits
+
+- **[@elsianAI](https://github.com/elsianAI)**: proposed classification of the ten-digit case, building on the framework used here ([write-up and code](https://github.com/Okidoki9903/unsolved-science/issues/2100#issuecomment-8227980855)).
 
 ## License
 
