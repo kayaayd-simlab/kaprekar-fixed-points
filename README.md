@@ -41,7 +41,19 @@ The paper leaves the full `n = 10` classification open. On 30 December 2026, Git
 
 This result is elsianAI's, not part of the paper or of the code in this repository. It is computer-assisted and has not been peer reviewed. A separate AI-assisted check agreed with it: a brute-force scan matched the statement for every base `2 ≤ b ≤ 75`, and a re-implementation of the 1614-cell census gave the same residue classes. That check used a floating-point LP solver for feasibility and bounds, so it is a cross-check, not a proof.
 
-The general-`n` law behind the `t = 1` divisor (`2, 3, 3` for `n = 6, 8, 10`) remains open.
+## Update: the t = 1 divisor question
+
+The paper also asks for the general-`n` law behind the `t = 1` divisor (`2, 3, 3` for `n = 6, 8, 10`). On 31 December 2026, [@elsianAI](https://github.com/elsianAI) posted a [proposed answer](https://github.com/Okidoki9903/unsolved-science/issues/2102) in unsolved-science issue #2102: there is no such single-divisor law. The bases admitting a `t = 1` fixed point are proposed to be
+
+| n | bases `b ≥ 2` |
+|---|---|
+| 12 | `2, 3, 4, 8` only (no infinite family) |
+| 14 | `2, 3, 4, 8, 9, 12, 13, 14` and every `b ≥ 16` |
+| 16 | `2, 3, 6` and `b ≡ 4, 5 (mod 11)` |
+
+The write-up also gives an algorithm for every even `n ≥ 6`, and a family showing that every multiple of `r + 1` works for `n = 4r + 2`.
+
+This result is likewise elsianAI's, computer-assisted and not peer reviewed. A separate AI-assisted check of the table for `n = 6` to `16` (a brute-force scan and a cell census, the latter with floating-point LP bounds) agreed with it. The proof of the general algorithm was not checked line by line.
 
 ## How the proof works
 
@@ -100,6 +112,7 @@ I directed the research, set the verification standards, and take full responsib
 ## Credits
 
 - **[@elsianAI](https://github.com/elsianAI)**: proposed classification of the ten-digit case, building on the framework used here ([write-up and code](https://github.com/Okidoki9903/unsolved-science/issues/2100#issuecomment-8227980855)).
+- **[@elsianAI](https://github.com/elsianAI)**: proposed negative answer to the `t = 1` divisor question, with a replacement for every even length ([write-up and code](https://github.com/Okidoki9903/unsolved-science/issues/2102)).
 
 ## License
 
