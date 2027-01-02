@@ -1,0 +1,5 @@
+Lean 4.19.0 / Mathlib v4.19.0.
+All 31,180 order cells: 28,306 contradiction certificates, 2,746 small-base upper bounds, 28 modular certificates, 96 interval certificates, 4 special free-cell certificates.
+All 136 batches for lengths 14/16 compiled in Lean, including 135 in the parallel run and one separately.
+The regenerated certificates2.json through certificates7.json were byte-identical to the originals; all 169 generated Lean source files byte-identical.
+Independent integer subtraction diagnostic: 10,517,975 vectors for n=6,8,10,12,14,16 and 2 <= b <= 25; all six tables agree.

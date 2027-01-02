@@ -1,0 +1,6 @@
+Lean 4.19.0 / Mathlib v4.19.0.
+48 Lean modules, 20 generated order-cell census modules (plus 1 generated witness module).
+All 1,614 labelled cells checked, five upper-bound modules and fifteen symbolic witness families.
+The generator was rerun and all 26 regenerated files (5 certificate JSON, 20 census modules, one witness source) were byte-identical.
+Independent integer subtraction sweep: 82,598,820 nonzero gap vectors, 58 fixed points, exact agreement with the theorem across bases 2 through 60.
+Final theorem and all 23 additional audited declarations use only propext, Classical.choice, Quot.sound.

@@ -1,0 +1,57 @@
+name: Lean verification
+on:
+  push:
+    branches: [lean-verification]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dir: ten-digit, check: CheckTen, modules: 48, axioms: 1}
+          - {dir: t1-channel, check: CheckT1, modules: 193, axioms: 10}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.19.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get Mathlib v4.19.0 with its prebuilt cache
+        run: |
+          git clone --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4 "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          test "$(git rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Regenerate certificate modules
+        working-directory: lean-verification/${{ matrix.dir }}
+        run: |
+          bash generate.sh > generate.log
+          test "$(ls *.lean | wc -l)" -eq ${{ matrix.modules }}
+          ! grep -nE '\b(sorry|admit|native_decide|axiom|unsafe|implemented_by|extern|macro|elab|run_cmd)\b' *.lean | grep -v '#print axioms'
+      - name: Compile every module
+        working-directory: lean-verification/${{ matrix.dir }}
+        env:
+          JOBS: 4
+        run: MATHLIB_DIR="$RUNNER_TEMP/mathlib" python3 -u portable_build.py
+      - name: Check statements and axioms
+        working-directory: lean-verification/${{ matrix.dir }}
+        run: |
+          set -o pipefail
+          here="$PWD"
+          cd "$RUNNER_TEMP/mathlib"
+          LP="$(lake env printenv LEAN_PATH)"
+          LEAN_PATH="$here:$LP" lean "$here/../checks/${{ matrix.check }}.lean" | tee "$here/check.txt"
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$here/check.txt")" -eq ${{ matrix.axioms }}
+          ! grep -q sorryAx "$here/check.txt"
+      - name: Show the log of a failed module
+        if: failure()
+        working-directory: lean-verification/${{ matrix.dir }}
+        run: ls -t logs/*.txt 2>/dev/null | head -4 | xargs -r tail -n 30

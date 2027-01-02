@@ -1,0 +1,17 @@
+>>> T1Final
+T1Final.lean:34:66: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+T1Final.lean:35:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+T1Final.lean:34:66: warning: 'omega' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'Kaprekar.t1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.t1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.t1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.t1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.t1_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.t1_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.no_eventual_divisor12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.no_eventual_single_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.allDescriptions_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kaprekar.elementary_family' depends on axioms: [propext, Classical.choice, Quot.sound]
