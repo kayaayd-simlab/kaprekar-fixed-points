@@ -16,7 +16,7 @@ theorem no_law_12 (D N : ℕ) (hD : 0 < D) : ¬ ∀ b ≥ N, (b ∈ baseSet 5 �
 theorem no_law_16 (D N : ℕ) : ¬ ∀ b ≥ N, (b ∈ baseSet 7 ↔ D ∣ b) :=
   no_eventual_single_divisor D N
 theorem general (m b : ℕ) (hm : 1 ≤ m) :
-    b ∈ baseSet m ↔ ∃ z ∈ allDescriptions m, b ∈ progression z.1 z.2 :=
+    b ∈ baseSet m ↔ ∃ z ∈ allDescriptions m, ∃ k : ℕ, b = z.1 + k * z.2 :=
   allDescriptions_iff m b hm
 theorem family (r c : ℕ) (hr : 0 < r) (hc : 0 < c) : (r + 1) * c ∈ baseSet (r * 2) :=
   elementary_family r c hr hc
